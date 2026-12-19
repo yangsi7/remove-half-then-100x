@@ -236,9 +236,9 @@ function canReplacePath(targetPath, expectedSkillName, force, canonicalDst = nul
     if (force) return { ok: true, state: "force-overwrite" }
     // Broken symlink, link to our canonical skill dir, or link to a matching skill may be updated safely
     if (!existsSync(targetPath)) return { ok: true, state: "broken-symlink" }
-    if (canonicalDst) {
+    if (canonicalDst && resolve(targetPath) !== resolve(canonicalDst)) {
       try {
-        const linked = resolve(dirname(targetPath), readlinkSync(targetPath))
+        const linked = resolve(safeRealpath(dirname(targetPath)), readlinkSync(targetPath))
         if (isSameLocation(linked, canonicalDst)) return { ok: true, state: "symlink" }
       } catch {
         // inspect skill name below
@@ -350,14 +350,15 @@ function copySkillDir(srcDir, dstDir, { preserveCaseStudies = false } = {}) {
 }
 
 function linkOrCopySkill(canonicalSkillPath, targetSkillPath, copyMode) {
+  const preserveCaseStudies = basename(canonicalSkillPath) === "remove-half-then-100x"
   if (copyMode) {
-    copySkillDir(canonicalSkillPath, targetSkillPath)
+    copySkillDir(canonicalSkillPath, targetSkillPath, { preserveCaseStudies })
     return "copied"
   }
   const st = safeLstat(targetSkillPath)
   if (st?.isSymbolicLink()) {
     try {
-      const resolvedExisting = resolve(dirname(targetSkillPath), readlinkSync(targetSkillPath))
+      const resolvedExisting = resolve(safeRealpath(dirname(targetSkillPath)), readlinkSync(targetSkillPath))
       if (isSameLocation(resolvedExisting, canonicalSkillPath)) return "linked (unchanged)"
     } catch {
       // fall through and relink
@@ -373,7 +374,7 @@ function linkOrCopySkill(canonicalSkillPath, targetSkillPath, copyMode) {
     symlinkSync(relTarget, targetSkillPath, "dir")
     return "linked"
   } catch {
-    copySkillDir(canonicalSkillPath, targetSkillPath)
+    copySkillDir(canonicalSkillPath, targetSkillPath, { preserveCaseStudies })
     return "copied (symlink fallback)"
   }
 }
@@ -484,7 +485,7 @@ export function runInstall(
         { exitCode: 2 }
       )
     }
-    const checkCanonical = canReplacePath(canonicalDst, skill, opts.force, canonicalDst)
+    const checkCanonical = canReplacePath(canonicalDst, skill, opts.force, null)
     if (!checkCanonical.ok) {
       throw Object.assign(new Error(checkCanonical.reason), { exitCode: 1 })
     }

@@ -143,42 +143,55 @@ describe("bin/install.mjs", () => {
         (err) => err.exitCode === 2 && /package source directory/.test(err.message)
       )
 
-      // 2. Refuse unrelated symlink in secondary dir without --force (and leave canonical dir untouched atomically)
+      // 2. Refuse unrelated symlinks in BOTH canonical and secondary dirs without --force (atomically)
       const secConflict = join(cwd, ".claude", "skills", "remove-half-then-100x")
+      const canonicalDir = join(cwd, ".agents", "skills")
       if (process.platform !== "win32") {
         symlinkSync(unrelated, secConflict, "dir")
         assert.throws(
           () => runInstall(parseArgs(["--project", "--no-deps"]), { home, cwd, log: () => {} }),
           /Refusing to overwrite unrelated symlink/
         )
-        assert.equal(existsSync(join(cwd, ".agents", "skills")), false)
+        assert.equal(existsSync(canonicalDir), false)
         rmSync(secConflict, { force: true })
+
+        mkdirSync(canonicalDir, { recursive: true })
+        const canonicalLinkConflict = join(canonicalDir, "remove-half-then-100x")
+        symlinkSync(unrelated, canonicalLinkConflict, "dir")
+        assert.throws(
+          () => runInstall(parseArgs(["--project", "--no-deps"]), { home, cwd, log: () => {} }),
+          /Refusing to overwrite unrelated symlink/
+        )
+        rmSync(canonicalLinkConflict, { force: true })
+      } else {
+        mkdirSync(canonicalDir, { recursive: true })
       }
 
       // 3. Refuse unrelated file in canonical dir without --force
-      const canonicalDir = join(cwd, ".agents", "skills")
-      mkdirSync(canonicalDir, { recursive: true })
       writeFileSync(join(canonicalDir, "remove-half-then-100x"), "not a skill", "utf8")
       assert.throws(
         () => runInstall(parseArgs(["--project", "--no-deps"]), { home, cwd, log: () => {} }),
         /Refusing to overwrite existing file/
       )
 
-      // 4. --force + --copy + --dir succeeds cleanly
+      // 4. --force + --copy + --dir succeeds cleanly and preserves case studies appended in copied agent dir
       const forced = runInstall(parseArgs(["--project", "--copy", "--no-deps", "--force", "--dir", customDir]), {
         home,
         cwd,
         log: () => {},
       })
       assert.equal(forced.ok, true)
-      for (const dst of [
-        join(cwd, ".claude", "skills", "remove-half-then-100x"),
-        join(customDir, "remove-half-then-100x"),
-      ]) {
+      const claudeCopied = join(cwd, ".claude", "skills", "remove-half-then-100x")
+      for (const dst of [claudeCopied, join(customDir, "remove-half-then-100x")]) {
         assert.equal(lstatSync(dst).isDirectory(), true)
         assert.equal(lstatSync(dst).isSymbolicLink(), false)
         assert.match(readFileSync(join(dst, "SKILL.md"), "utf8"), /name:\s*remove-half-then-100x/)
       }
+      const copiedStudy = join(claudeCopied, "references", "case-studies", "2027-02-01-win-app.md")
+      writeFileSync(copiedStudy, "# Case Study: win-app\n", "utf8")
+      const rerunCopy = runInstall(parseArgs(["--project", "--copy", "--no-deps"]), { home, cwd, log: () => {} })
+      assert.equal(rerunCopy.ok, true)
+      assert.equal(existsSync(copiedStudy), true)
     } finally {
       rmSync(home, { recursive: true, force: true })
       rmSync(cwd, { recursive: true, force: true })
