@@ -158,6 +158,18 @@ Every plan, ledger, review, and case study uses the 10 canonical terms defined i
 
 ---
 
+## Inspiration & Lineage
+
+`remove-half-then-100x` combines ideas from builders pushing agentic engineering past timid incremental edits:
+
+- **Lauren Tan ([`@poteto`](https://github.com/poteto), `pstack`)** — the *subtract before you add* principle and "delusional prompting" (asking an agent to cut half the code without breaking functionality, or chase 100x speedups, so it has to sculpt real seams instead of tidying at the margins).
+- **Theo Browne ([`@t3dotgg`](https://github.com/t3dotgg))** — amplifying and stress-testing delusional prompts in practice, pairing wildly ambitious targets with self-defined verification harnesses and aggressive test-suite pruning.
+- **Matt Pocock ([`@mattpocock`](https://github.com/mattpocock), [`mattpocock/skills`](https://github.com/mattpocock/skills))** — `codebase-design` (deep modules with narrow seams) and `domain-modeling` (`GLOSSARY.md`) so subtraction simplifies the domain instead of scattering it.
+- **OpenClaw ([`openclaw/openclaw`](https://github.com/openclaw/openclaw))** — Campaign-Mode `test-audit` for disciplined, coverage-bounded test subtraction and unlocked-seam deletion.
+- **Paul Bakaus ([`@pbakaus`](https://github.com/pbakaus), [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable))** — anti-slop UI craft and visual hierarchy when multiplying frontend outcomes.
+
+---
+
 ## Contributing Case Studies & Stack Detectors
 
 Pull requests are welcome — especially:
