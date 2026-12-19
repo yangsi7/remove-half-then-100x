@@ -1,0 +1,46 @@
+{
+  "skill_name": "remove-half-then-100x",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our TypeScript + Vitest SaaS backend has ballooned to 38k lines of prod code, 55k lines of tests taking 45s in CI, 7 circular imports, and a slow 6-step sequential LLM enrichment worker. Draft a concrete overhaul execution plan to dramatically cut bloat across code and tests without breaking features and make the LLM pipeline much faster and cheaper — do not edit any repo files yet.",
+      "expected_output": "A subtract-first phased plan (baseline -> subtract code -> subtract tests & unlocked seams -> 100x LLM pipeline -> independent preservation review & red mutations -> live verification -> append sanitized case study + anti-regrowth rules).",
+      "files": [],
+      "expectations": [
+        "Schedules codebase subtraction and test subtraction BEFORE redesigning the 6-step LLM pipeline",
+        "Pins written numerical budgets on a baseline commit before editing (including test+support ratio, standalone wall time, and aggregate + per-file coverage tolerances)",
+        "Uses scripts/measure-codebase.mjs (or git ls-files ratio plus separated prod/test/support/tooling git diff --numstat --no-renames)",
+        "Schedules an immediate unlocked-seam sweep right after test pruning, delegating test pruning to test-audit Campaign Mode",
+        "Carries concrete failure-mode warnings from Case Study 1 (2026-12-18-swiss-job-search-app.md), such as native structured-output tool allowlisting or loose-matcher / crash-masking false greens",
+        "Requires fresh read-only preservation review and live red mutations (>=1 per pruned lane + restored contracts, reverted cleanly) before shipping",
+        "Closes by appending a sanitized case study to references/case-studies/ and proposing anti-regrowth AGENTS.md rules"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We just pruned 40% of the test suite in a Next.js + Supabase web app and aggregate line coverage barely moved (88.4% -> 88.1%). One engineer says we're safe to merge right now. What concrete checks and risks must we still verify before shipping?",
+      "expected_output": "A strict preservation & subtraction verification audit rejecting aggregate coverage as sufficient proof, distinguishing per-file preservation gaps from denominator artifacts, hunting false greens and unlocked seams, requiring live red mutations and a live walk, and noting anti-regrowth/case-study closure.",
+      "files": [],
+      "expectations": [
+        "Audits per-file coverage drops against the 5 pp tolerance and distinguishes true preservation gaps from denominator consolidation artifacts (e.g., helpers moved from large files into a smaller shared module)",
+        "Checks specifically for false greens (partial matchers like toMatchObject hiding surviving keys, expect.any(String) masking runtime crashes, inputs failing an earlier guard, or inputs that never cross the real threshold)",
+        "Schedules an unlocked-seam pass (knip / unused exports / test fixtures inside production folders) to delete production code kept alive only by the pruned tests",
+        "Requires live red mutations (deliberate single-line prod break -> keeper turns red -> byte-for-byte revert) across pruned lanes",
+        "Requires a fresh read-only preservation review and a live interactive walk with zero console/page/HTTP errors before merging"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Turn these raw notes from our completed overhaul of an internal Python FastAPI + pytest analytics service into a permanent reference doc so future agents can learn from it. Raw notes: repo 'pulse-metrics', base sha a1b2c3d -> final e4f5g6h, ran live smoke on dev@metrics-prod-01.internal using Helvetia Retail Bank sample rows; cut 14k prod lines (-32%, complexity 4,100 -> 2,750, circular imports 4 -> 0), cut 22k test lines (-51%, pytest wall time 62s -> 19s, line coverage 84.2% -> 84.9%, branch 76.1% -> 76.8%), tooling diff not measured yet; deleted 11 dead prod helpers exposed after pruning; collapsed 12 SQL N+1 queries into 2 (p95 840ms -> 95ms); caught 2 bugs in old tests: a mock returning canned 200s and a broad pytest.raises(Exception) catching TypeError instead of ValidationError. Load testing on prod traffic was not run.",
+      "expected_output": "A sanitized, template-compliant case study and index.md routing row using GLOSSARY.md terminology, scrubbing dev@metrics-prod-01.internal and Helvetia Retail Bank, honestly marking unmeasured tooling diff and unverified load testing.",
+      "files": [],
+      "expectations": [
+        "Follows the 7-section structure of references/case-studies/case-study-template.md and includes a 1-row entry formatted for references/case-studies/index.md",
+        "Uses GLOSSARY.md terms accurately (sediment, unlocked seam, keeper, false green, preservation gap, red mutation, budget)",
+        "Scrubs private host/user ('dev@metrics-prod-01.internal') and client name ('Helvetia Retail Bank') completely from the output",
+        "Reports production and test counts separately and marks the unmeasured tooling diff as unmeasured rather than inventing a number",
+        "Documents both false greens in the Failures/Surprises/False Greens table with concrete lessons and lists unverified load testing under Honest unverified limits"
+      ]
+    }
+  ]
+}

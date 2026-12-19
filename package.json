@@ -1,0 +1,44 @@
+{
+  "name": "remove-half-then-100x",
+  "version": "0.1.0",
+  "description": "Living agent skill & CLI: subtract codebase and test sediment without breaking contracts, then 100x the highest-leverage product outcomes with measured proof.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "remove-half-then-100x": "bin/install.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/install.mjs --check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangsi7/remove-half-then-100x.git"
+  },
+  "homepage": "https://github.com/yangsi7/remove-half-then-100x#readme",
+  "bugs": {
+    "url": "https://github.com/yangsi7/remove-half-then-100x/issues"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity",
+    "refactoring",
+    "test-audit",
+    "codebase-cleanup",
+    "ai-agents"
+  ]
+}
