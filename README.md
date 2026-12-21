@@ -153,7 +153,7 @@ Every plan, ledger, review, and case study uses the 10 canonical terms defined i
 ### Skill Eval Benchmark (`evals/evals.json`, 3 spoiler-free scenarios, 17 expectations)
 
 - **With `remove-half-then-100x`:** `100.0% ± 0%` (`17/17` expectations passed)
-- **Without skill (baseline):** `18.1% ± 20%` (`3/17` expectations passed)
+- **Without skill (baseline):** `18.1% ± 20%` mean across 3 evals (`3/17` expectations passed, `17.6%` pooled)
 - **Delta:** **`+82 percentage points`**
 
 ---
